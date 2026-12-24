@@ -1,0 +1,61 @@
+name: Maintainer details
+description: Only after your application was accepted
+title: "[Details] <codename>: <your name>"
+labels: ["details"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your application was accepted. These details go into your signed record.
+        Attach **only** `platform.x509.pem`. Never `.pk8`, `.key` or anything containing `PRIVATE KEY`.
+  - type: input
+    id: application
+    attributes:
+      label: Accepted application
+      placeholder: "#12"
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name shown in Settings
+      description: 2 to 40 characters, letters, digits, dot, underscore or dash. It is also your LUMORA_MAINTAINER value.
+      placeholder: FebriCahyaa
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Devices
+      description: One per line, codename = market name
+      placeholder: lavender = Redmi Note 7
+    validations:
+      required: true
+  - type: textarea
+    id: contacts
+    attributes:
+      label: Contacts
+      placeholder: |
+        GitHub: ...
+        Telegram: ...
+    validations:
+      required: true
+  - type: textarea
+    id: certificate
+    attributes:
+      label: Platform certificate
+      description: |
+        Paste the content of platform.x509.pem (it starts with -----BEGIN CERTIFICATE-----)
+        and its SHA-256 from: openssl x509 -in platform.x509.pem -outform DER | sha256sum
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation
+      options:
+        - label: My release builds are signed with this platform key, not the AOSP test keys.
+          required: true
+        - label: I keep the private key myself and will report it here if it is ever exposed.
+          required: true

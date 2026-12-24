@@ -1,0 +1,67 @@
+name: Maintainer application
+description: Apply to maintain Lumora for a device
+title: "[Application] <codename>: <your name>"
+labels: ["application"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for applying. Fill in everything; incomplete applications are closed.
+        **Never attach a private key.**
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Market name and codename
+      placeholder: Redmi Note 7 (lavender)
+    validations:
+      required: true
+  - type: input
+    id: github
+    attributes:
+      label: GitHub username
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Public links with the branch you build from
+      placeholder: |
+        Device tree: https://github.com/...  (branch)
+        Vendor tree: https://github.com/...  (branch)
+        Kernel:      https://github.com/...  (branch)
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Download link of a Lumora build you made from these sources
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Settings > About phone and Version, from the device. Drag the images here.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What works, what does not
+      description: Calls, data, camera, fingerprint, Wi-Fi, Bluetooth, NFC, SELinux status, ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation
+      options:
+        - label: The sources above are public and are the ones my build was made from.
+          required: true
+        - label: SELinux is enforcing on my build.
+          required: true
+        - label: I will not share any private key in this repository.
+          required: true
